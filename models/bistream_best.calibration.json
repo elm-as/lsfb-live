@@ -1,0 +1,5 @@
+{
+  "temperature": 0.675,
+  "recommended_threshold": 0.69,
+  "source": "scripts/evaluate_deployment.py, split de validation"
+}

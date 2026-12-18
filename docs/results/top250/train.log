@@ -1,0 +1,140 @@
+=== Entraînement du modèle 'BISTREAM' ===
+Données : C:\Users\elmas\Desktop\Projets\lsfb-live\data\processed | Vitesses : True
+Époques : 25 | Batch size : 64 | LR : 0.001
+Tailles : Train=29324, Val=12748, Test=33753
+Nombre de classes actives : 250 | Dim features : 416
+    [Batch 100/459] Perte courante : 2.7587
+    [Batch 200/459] Perte courante : 2.2335
+    [Batch 300/459] Perte courante : 2.2067
+    [Batch 400/459] Perte courante : 2.6746
+Epoch 01/25 | Train Loss: 2.5527 | Val Loss: 2.3853 | Val Top-1: 16.66% | Val Top-5: 45.20% | Val Balanced: 16.56%
+    [Batch 100/459] Perte courante : 2.0044
+    [Batch 200/459] Perte courante : 2.2597
+    [Batch 300/459] Perte courante : 1.8874
+    [Batch 400/459] Perte courante : 2.3570
+Epoch 02/25 | Train Loss: 1.9185 | Val Loss: 2.0048 | Val Top-1: 22.41% | Val Top-5: 56.64% | Val Balanced: 25.55%
+    [Batch 100/459] Perte courante : 1.5827
+    [Batch 200/459] Perte courante : 1.7361
+    [Batch 300/459] Perte courante : 1.5355
+    [Batch 400/459] Perte courante : 1.9939
+Epoch 03/25 | Train Loss: 1.6645 | Val Loss: 1.8817 | Val Top-1: 30.08% | Val Top-5: 62.96% | Val Balanced: 31.01%
+    [Batch 100/459] Perte courante : 1.3162
+    [Batch 200/459] Perte courante : 1.6132
+    [Batch 300/459] Perte courante : 1.6437
+    [Batch 400/459] Perte courante : 1.5446
+Epoch 04/25 | Train Loss: 1.5108 | Val Loss: 1.8150 | Val Top-1: 29.70% | Val Top-5: 63.57% | Val Balanced: 33.37%
+    [Batch 100/459] Perte courante : 1.2915
+    [Batch 200/459] Perte courante : 1.4302
+    [Batch 300/459] Perte courante : 1.3919
+    [Batch 400/459] Perte courante : 1.2904
+Epoch 05/25 | Train Loss: 1.3997 | Val Loss: 1.7565 | Val Top-1: 35.17% | Val Top-5: 67.78% | Val Balanced: 35.93%
+    [Batch 100/459] Perte courante : 1.2612
+    [Batch 200/459] Perte courante : 1.1702
+    [Batch 300/459] Perte courante : 1.2580
+    [Batch 400/459] Perte courante : 1.2746
+Epoch 06/25 | Train Loss: 1.3181 | Val Loss: 1.6669 | Val Top-1: 35.77% | Val Top-5: 69.54% | Val Balanced: 38.49%
+    [Batch 100/459] Perte courante : 1.0657
+    [Batch 200/459] Perte courante : 1.0742
+    [Batch 300/459] Perte courante : 1.2185
+    [Batch 400/459] Perte courante : 0.9965
+Epoch 07/25 | Train Loss: 1.2381 | Val Loss: 1.6671 | Val Top-1: 36.49% | Val Top-5: 70.65% | Val Balanced: 39.04%
+    [Batch 100/459] Perte courante : 1.2125
+    [Batch 200/459] Perte courante : 1.3232
+    [Batch 300/459] Perte courante : 1.0404
+    [Batch 400/459] Perte courante : 1.1307
+Epoch 08/25 | Train Loss: 1.1744 | Val Loss: 1.6092 | Val Top-1: 39.36% | Val Top-5: 72.29% | Val Balanced: 41.71%
+    [Batch 100/459] Perte courante : 1.0197
+    [Batch 200/459] Perte courante : 1.0942
+    [Batch 300/459] Perte courante : 1.0005
+    [Batch 400/459] Perte courante : 1.1016
+Epoch 09/25 | Train Loss: 1.1208 | Val Loss: 1.5681 | Val Top-1: 41.29% | Val Top-5: 73.33% | Val Balanced: 42.22%
+    [Batch 100/459] Perte courante : 1.1494
+    [Batch 200/459] Perte courante : 0.8285
+    [Batch 300/459] Perte courante : 1.0641
+    [Batch 400/459] Perte courante : 1.0810
+Epoch 10/25 | Train Loss: 1.0674 | Val Loss: 1.5437 | Val Top-1: 41.69% | Val Top-5: 74.42% | Val Balanced: 43.50%
+    [Batch 100/459] Perte courante : 1.0558
+    [Batch 200/459] Perte courante : 1.1696
+    [Batch 300/459] Perte courante : 1.1239
+    [Batch 400/459] Perte courante : 1.0735
+Epoch 11/25 | Train Loss: 1.0150 | Val Loss: 1.5146 | Val Top-1: 43.88% | Val Top-5: 75.61% | Val Balanced: 45.53%
+    [Batch 100/459] Perte courante : 1.0447
+    [Batch 200/459] Perte courante : 0.8972
+    [Batch 300/459] Perte courante : 1.0493
+    [Batch 400/459] Perte courante : 1.2756
+Epoch 12/25 | Train Loss: 0.9712 | Val Loss: 1.5252 | Val Top-1: 43.08% | Val Top-5: 75.38% | Val Balanced: 45.34%
+    [Batch 100/459] Perte courante : 0.7333
+    [Batch 200/459] Perte courante : 1.0212
+    [Batch 300/459] Perte courante : 1.0413
+    [Batch 400/459] Perte courante : 0.9425
+Epoch 13/25 | Train Loss: 0.9254 | Val Loss: 1.5170 | Val Top-1: 45.32% | Val Top-5: 76.74% | Val Balanced: 46.03%
+    [Batch 100/459] Perte courante : 0.7224
+    [Batch 200/459] Perte courante : 0.9003
+    [Batch 300/459] Perte courante : 0.9790
+    [Batch 400/459] Perte courante : 1.1178
+Epoch 14/25 | Train Loss: 0.8886 | Val Loss: 1.5050 | Val Top-1: 44.51% | Val Top-5: 76.20% | Val Balanced: 46.43%
+    [Batch 100/459] Perte courante : 0.8182
+    [Batch 200/459] Perte courante : 0.7086
+    [Batch 300/459] Perte courante : 0.9467
+    [Batch 400/459] Perte courante : 0.9914
+Epoch 15/25 | Train Loss: 0.8524 | Val Loss: 1.4884 | Val Top-1: 47.01% | Val Top-5: 77.76% | Val Balanced: 47.97%
+    [Batch 100/459] Perte courante : 0.8330
+    [Batch 200/459] Perte courante : 0.7928
+    [Batch 300/459] Perte courante : 0.8382
+    [Batch 400/459] Perte courante : 0.8975
+Epoch 16/25 | Train Loss: 0.8165 | Val Loss: 1.4905 | Val Top-1: 46.32% | Val Top-5: 77.48% | Val Balanced: 47.94%
+    [Batch 100/459] Perte courante : 0.6213
+    [Batch 200/459] Perte courante : 0.6675
+    [Batch 300/459] Perte courante : 0.6767
+    [Batch 400/459] Perte courante : 0.6918
+Epoch 17/25 | Train Loss: 0.7873 | Val Loss: 1.4649 | Val Top-1: 47.38% | Val Top-5: 77.71% | Val Balanced: 48.65%
+    [Batch 100/459] Perte courante : 0.8666
+    [Batch 200/459] Perte courante : 0.7448
+    [Batch 300/459] Perte courante : 0.9544
+    [Batch 400/459] Perte courante : 0.8638
+Epoch 18/25 | Train Loss: 0.7597 | Val Loss: 1.4590 | Val Top-1: 48.74% | Val Top-5: 77.82% | Val Balanced: 49.49%
+    [Batch 100/459] Perte courante : 0.6742
+    [Batch 200/459] Perte courante : 0.7388
+    [Batch 300/459] Perte courante : 0.7240
+    [Batch 400/459] Perte courante : 0.6706
+Epoch 19/25 | Train Loss: 0.7365 | Val Loss: 1.4714 | Val Top-1: 48.93% | Val Top-5: 78.45% | Val Balanced: 49.21%
+    [Batch 100/459] Perte courante : 0.9073
+    [Batch 200/459] Perte courante : 0.7691
+    [Batch 300/459] Perte courante : 0.6785
+    [Batch 400/459] Perte courante : 0.6893
+Epoch 20/25 | Train Loss: 0.7141 | Val Loss: 1.4492 | Val Top-1: 49.57% | Val Top-5: 79.05% | Val Balanced: 49.83%
+    [Batch 100/459] Perte courante : 0.7050
+    [Batch 200/459] Perte courante : 0.7947
+    [Batch 300/459] Perte courante : 0.6572
+    [Batch 400/459] Perte courante : 0.6960
+Epoch 21/25 | Train Loss: 0.6966 | Val Loss: 1.4435 | Val Top-1: 50.07% | Val Top-5: 79.35% | Val Balanced: 50.05%
+    [Batch 100/459] Perte courante : 0.6457
+    [Batch 200/459] Perte courante : 0.6630
+    [Batch 300/459] Perte courante : 0.7223
+    [Batch 400/459] Perte courante : 0.6365
+Epoch 22/25 | Train Loss: 0.6872 | Val Loss: 1.4459 | Val Top-1: 50.09% | Val Top-5: 78.93% | Val Balanced: 50.00%
+    [Batch 100/459] Perte courante : 0.6044
+    [Batch 200/459] Perte courante : 0.6704
+    [Batch 300/459] Perte courante : 0.8453
+    [Batch 400/459] Perte courante : 0.7154
+Epoch 23/25 | Train Loss: 0.6798 | Val Loss: 1.4403 | Val Top-1: 50.81% | Val Top-5: 79.29% | Val Balanced: 50.38%
+    [Batch 100/459] Perte courante : 0.6029
+    [Batch 200/459] Perte courante : 0.5835
+    [Batch 300/459] Perte courante : 0.8042
+    [Batch 400/459] Perte courante : 0.6756
+Epoch 24/25 | Train Loss: 0.6717 | Val Loss: 1.4400 | Val Top-1: 50.54% | Val Top-5: 79.20% | Val Balanced: 50.27%
+    [Batch 100/459] Perte courante : 0.6069
+    [Batch 200/459] Perte courante : 0.6715
+    [Batch 300/459] Perte courante : 0.7732
+    [Batch 400/459] Perte courante : 0.8299
+Epoch 25/25 | Train Loss: 0.6675 | Val Loss: 1.4474 | Val Top-1: 50.60% | Val Top-5: 79.19% | Val Balanced: 50.36%
+Mappage des classes copié vers : C:\Users\elmas\Desktop\Projets\lsfb-live\runs\top250\class_mapping.json
+
+Meilleur score validation (Balanced Acc) : 50.38%
+Poids sauvegardés dans : C:\Users\elmas\Desktop\Projets\lsfb-live\runs\top250\bistream_v15_top250.pt
+
+=== Évaluation sur le test officiel (40 signeurs non vus) ===
+Test Loss : 2.0403
+Test Top-1 Accuracy : 52.20%
+Test Top-5 Accuracy : 80.04%
+Test Balanced Accuracy : 52.33%

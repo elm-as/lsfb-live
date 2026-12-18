@@ -1,0 +1,150 @@
+{
+  "model": "models\\bistream_best.pt",
+  "classes": 30,
+  "test_sequences": 4828,
+  "test_signers": 40,
+  "headline": {
+    "top1": 0.8075807787903894,
+    "top5": 0.9558823529411765,
+    "balanced": 0.8044160434267005
+  },
+  "chance_top1": 0.03333333333333333,
+  "calibration": {
+    "temperature_fitted_on_val": 0.675,
+    "ece_raw": 0.17650311336217583,
+    "ece_calibrated": 0.02540109783732009
+  },
+  "per_signer_top1": {
+    "min": 0.34782608695652173,
+    "p10": 0.6822950819672131,
+    "median": 0.8241153034919146,
+    "max": 1.0,
+    "worst_signer": "S094",
+    "best_signer": "S087"
+  },
+  "selective_prediction": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accuracy": 0.8075807787903894
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 0.9910936205468103,
+      "accuracy": 0.8121212121212121
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.963960231980116,
+      "accuracy": 0.8255264288783842
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.9130074565037283,
+      "accuracy": 0.8525408348457351
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.8436205468102734,
+      "accuracy": 0.8799410753744169
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.7653272576636289,
+      "accuracy": 0.9112313937753721
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.6650787075393537,
+      "accuracy": 0.9398941139831828
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.493993371996686,
+      "accuracy": 0.9656184486373166
+    }
+  ],
+  "operating_point": {
+    "threshold": 0.69,
+    "chosen_on": "validation",
+    "target_precision": 0.9,
+    "test_coverage": 0.7742336371168186,
+    "test_accuracy": 0.9087747458533976
+  },
+  "hardest_signs": {
+    "FAMILLE": 0.607,
+    "OUBLIER": 0.609,
+    "PAPA": 0.621,
+    "EXPLIQUER": 0.655,
+    "MONTRER": 0.71,
+    "MAISON": 0.735,
+    "TOUJOURS": 0.739,
+    "PARLER": 0.744,
+    "APPRENDRE": 0.754,
+    "COMPRENDRE": 0.754
+  },
+  "easiest_signs": {
+    "HISTOIRE": 0.875,
+    "FINIR": 0.883,
+    "AUJOURD-HUI": 0.887,
+    "AVANCER": 0.896,
+    "RENCONTRER": 0.915,
+    "INTERPRETE": 0.927,
+    "CORPS": 0.927,
+    "DIFFERENT": 0.95,
+    "CONVENIR": 0.964,
+    "ADORER": 1.0
+  },
+  "top_confusions": [
+    {
+      "true": "SOURD",
+      "predicted": "ENTENDANT",
+      "count": 67
+    },
+    {
+      "true": "SOURD",
+      "predicted": "PAPA",
+      "count": 39
+    },
+    {
+      "true": "ENTENDANT",
+      "predicted": "TOUJOURS",
+      "count": 31
+    },
+    {
+      "true": "REGARDER",
+      "predicted": "PARLER",
+      "count": 30
+    },
+    {
+      "true": "COMPRENDRE",
+      "predicted": "PARLER",
+      "count": 27
+    },
+    {
+      "true": "ENTENDANT",
+      "predicted": "SOURD",
+      "count": 22
+    },
+    {
+      "true": "TOUJOURS",
+      "predicted": "ENTENDANT",
+      "count": 20
+    },
+    {
+      "true": "OUBLIER",
+      "predicted": "ECOLE",
+      "count": 16
+    },
+    {
+      "true": "REGARDER",
+      "predicted": "PAPA",
+      "count": 15
+    },
+    {
+      "true": "PAPA",
+      "predicted": "SOURD",
+      "count": 14
+    }
+  ]
+}

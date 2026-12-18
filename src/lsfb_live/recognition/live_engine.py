@@ -98,6 +98,19 @@ def _extract_motion_core_frames(
     return None
 
 
+def load_calibration(model_path: Path) -> dict:
+    """Lit `<modèle>.calibration.json` (température et seuil recommandé) s'il existe.
+
+    Le fichier est produit par scripts/evaluate_deployment.py à partir du split de validation.
+    Sans fichier, la température vaut 1.0 : les probabilités restent celles du softmax brut.
+    """
+    path = Path(model_path).with_suffix(".calibration.json")
+    if not path.is_file():
+        return {"temperature": 1.0}
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 class LiveInferenceEngine:
     """Orchestre la fenêtre temporelle bi-échelle et l'inférence du réseau de neurones."""
 
@@ -134,6 +147,8 @@ class LiveInferenceEngine:
 
         self._model.load_state_dict(torch.load(model_path, map_location="cpu", weights_only=True))
         self._model.eval()
+        self.calibration = load_calibration(model_path)
+        self._temperature = float(self.calibration.get("temperature", 1.0))
 
         self._window_size = window_size
         self._threshold = confidence_threshold
@@ -192,7 +207,7 @@ class LiveInferenceEngine:
         tensor_batch = torch.from_numpy(np.stack(windows, axis=0)).float()
         with torch.no_grad():
             logits = self._model(tensor_batch)
-            probs_batch = F.softmax(logits, dim=1).numpy()
+            probs_batch = F.softmax(logits / self._temperature, dim=1).numpy()
             probabilities = np.max(probs_batch, axis=0)
 
         if self._smoothed_probs is None:

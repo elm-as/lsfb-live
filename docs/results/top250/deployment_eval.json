@@ -1,0 +1,150 @@
+{
+  "model": "runs\\top250\\bistream_v15_top250.pt",
+  "classes": 250,
+  "test_sequences": 33753,
+  "test_signers": 40,
+  "headline": {
+    "top1": 0.5219980446182562,
+    "top5": 0.8004325541433354,
+    "balanced": 0.5232805630093473
+  },
+  "chance_top1": 0.004,
+  "calibration": {
+    "temperature_fitted_on_val": 0.9,
+    "ece_raw": 0.06864633074212002,
+    "ece_calibrated": 0.017669083930297487
+  },
+  "per_signer_top1": {
+    "min": 0.2607003891050584,
+    "p10": 0.3806325301204819,
+    "median": 0.5397540475156628,
+    "max": 0.6836734693877551,
+    "worst_signer": "S094",
+    "best_signer": "S090"
+  },
+  "selective_prediction": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accuracy": 0.5219980446182562
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 0.7913074393387255,
+      "accuracy": 0.607285933580441
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.6413355849850384,
+      "accuracy": 0.6676675751836282
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.4913637306313513,
+      "accuracy": 0.7271630991860114
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.3530056587562587,
+      "accuracy": 0.780780528745279
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.24220069327170918,
+      "accuracy": 0.8352293577981651
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.1548306817171807,
+      "accuracy": 0.8901645618063528
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.07255651349509673,
+      "accuracy": 0.9473254389546754
+    }
+  ],
+  "operating_point": {
+    "threshold": 0.83,
+    "chosen_on": "validation",
+    "target_precision": 0.9,
+    "test_coverage": 0.1307143068764258,
+    "test_accuracy": 0.9120580235720761
+  },
+  "hardest_signs": {
+    "FSIGN": 0.046,
+    "QUI": 0.098,
+    "OU": 0.103,
+    "AUTREFOIS": 0.115,
+    "ATTENTION.1": 0.161,
+    "VOULOIR": 0.188,
+    "AUTRE.DIFFERENT": 0.2,
+    "APPELER": 0.211,
+    "INFLUENCE": 0.216,
+    "REPONDRE": 0.232
+  },
+  "easiest_signs": {
+    "COMMENCER": 0.823,
+    "RENCONTRER": 0.846,
+    "ADAPTER": 0.851,
+    "PATIENCE": 0.86,
+    "HISTOIRE": 0.875,
+    "COMMUNICATION": 0.888,
+    "INTERPRETE": 0.894,
+    "ADORER": 0.899,
+    "CORPS": 0.902,
+    "CONVENIR": 0.911
+  },
+  "top_confusions": [
+    {
+      "true": "OUI",
+      "predicted": "JUSTE.F",
+      "count": 133
+    },
+    {
+      "true": "C-EST",
+      "predicted": "AIMER",
+      "count": 129
+    },
+    {
+      "true": "DIRE",
+      "predicted": "CA-VEUT-DIRE",
+      "count": 118
+    },
+    {
+      "true": "DIFFERENT",
+      "predicted": "AUTRE.DIFFERENT",
+      "count": 95
+    },
+    {
+      "true": "LS",
+      "predicted": "ENVIRON",
+      "count": 83
+    },
+    {
+      "true": "FINIR",
+      "predicted": "C-EST-TOUT",
+      "count": 80
+    },
+    {
+      "true": "AUSSI",
+      "predicted": "RENCONTRER",
+      "count": 69
+    },
+    {
+      "true": "MAIS",
+      "predicted": "ATTENTION.1",
+      "count": 62
+    },
+    {
+      "true": "PERSONNE",
+      "predicted": "MOT",
+      "count": 61
+    },
+    {
+      "true": "COMMENT",
+      "predicted": "ENVIRON",
+      "count": 60
+    }
+  ]
+}

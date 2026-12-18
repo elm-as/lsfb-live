@@ -15,7 +15,7 @@ from lsfb_live.display.visualizer import (
     draw_sentence_banner,
     draw_skeleton_layer,
 )
-from lsfb_live.recognition.live_engine import LiveInferenceEngine
+from lsfb_live.recognition.live_engine import LiveInferenceEngine, load_calibration
 from lsfb_live.recognition.sentence_builder import GlossSentenceAccumulator
 
 
@@ -47,7 +47,8 @@ def parse_cli_arguments() -> argparse.Namespace:
         help="Architecture du réseau (défaut : bistream)",
     )
     parser.add_argument("--camera-index", type=int, default=0, help="Index de la webcam (défaut : 0)")
-    parser.add_argument("--threshold", type=float, default=0.40, help="Seuil de confiance minimal (défaut : 0.40)")
+    parser.add_argument("--threshold", type=float, default=None,
+                        help="Seuil de confiance minimal (défaut : seuil recommandé du fichier de calibration, sinon 0.40)")
     return parser.parse_args()
 
 
@@ -116,6 +117,10 @@ def main() -> int:
     print(f"Mappage : {mapping_target.name}")
     print(f"Caméra index : {args.camera_index}")
 
+    calibration = load_calibration(args.model_path)
+    threshold = args.threshold if args.threshold is not None else calibration.get("recommended_threshold", 0.40)
+    print(f"Température : {calibration.get('temperature', 1.0):.3f} | Seuil de confiance : {threshold:.2f}")
+
     try:
         stream = WebcamStream(camera_index=args.camera_index)
         extractor = HolisticExtractor(args.holistic_model)
@@ -123,7 +128,7 @@ def main() -> int:
             model_path=args.model_path,
             mapping_path=mapping_target,
             model_type=args.model_type,
-            confidence_threshold=args.threshold,
+            confidence_threshold=threshold,
         )
     except Exception as init_error:
         print(f"Échec d'initialisation : {init_error}", file=sys.stderr)

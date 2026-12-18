@@ -9,3 +9,6 @@ data/
 
 # Model task binaries from Google Storage (auto-downloaded by scripts/live.py)
 models/*.task
+
+# Local training runs (logits, logs); results worth keeping are copied to docs/results/.
+runs/

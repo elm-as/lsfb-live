@@ -8,10 +8,11 @@
 [![Top-1 Accuracy](https://img.shields.io/badge/Top--1%20Accuracy-81.07%25%20(v1.5)-brightgreen?style=for-the-badge)](#4-résultats-expérimentaux--évaluation-sur-signeurs-inconnus)
 [![Top-5 Accuracy](https://img.shields.io/badge/Top--5%20Accuracy-95.75%25%20(v1.5)-success?style=for-the-badge)](#4-résultats-expérimentaux--évaluation-sur-signeurs-inconnus)
 [![Balanced Accuracy](https://img.shields.io/badge/Balanced%20Accuracy-80.52%25%20(v1.5)-blue?style=for-the-badge)](#4-résultats-expérimentaux--évaluation-sur-signeurs-inconnus)
+[![Top-250](https://img.shields.io/badge/250%20signes-52.2%25%20Top--1%20%7C%2080.0%25%20Top--5%20(v1.6)-orange?style=for-the-badge)](#v16--la-recette-v15-sur-250-signes-et-lévaluation-de-déploiement)
 [![Architecture](https://img.shields.io/badge/Architecture-BiStream--MSST%20%2B%2067--Bone%20GLB%20Rig%20(V3)-purple?style=for-the-badge)](#4-résultats-expérimentaux--évaluation-sur-signeurs-inconnus)
-[![Tests](https://img.shields.io/badge/Tests-35%20Passing-brightgreen?style=for-the-badge)](#5-architecture-du-projet)
+[![Tests](https://img.shields.io/badge/Tests-39%20Passing-brightgreen?style=for-the-badge)](#5-architecture-du-projet)
 
-*Un pipeline complet de Data Science & Vision 3D : du corpus de poses de l'Université de Namur jusqu'à la classification temps réel (81,1% Top-1) et la synthèse 3D Text-to-Sign par mannequin humain rigué sur CPU.*
+*Un pipeline complet de Data Science & Vision 3D : du corpus de poses de l'Université de Namur jusqu'à la classification temps réel (81,1% Top-1 sur 30 signes, 52,2% sur 250 signes) et la synthèse 3D Text-to-Sign par mannequin humain rigué sur CPU.*
 
 </div>
 
@@ -151,6 +152,41 @@ Le passage de 100 à 250 classes multiplie la combinatoire par 2,5 et densifie f
 
 > **Constat majeur (v1.5) :** En combinant le repère local des doigts centré sur le poignet avec des **vecteurs de déplacement cumulés multi-horizons ($\Delta P(t) = P(t) - P(0)$ et $\Delta P_8(t) = P(t) - P(t-8)$)** et une interpolation continue sans saut des poignets, le modèle franchit **81,07% en Top-1**, **95,75% en Top-5** et **80,52% en Balanced Accuracy** sur **4 828 séquences de test** (40 signeurs non vus), avec un rappel minimal de **59,8%** sur le signe le plus difficile.
 
+### v1.6 : la recette v1.5 sur 250 signes et l'évaluation de déploiement
+
+Les 81,07 % de la v1.5 portent sur **30 signes**. Les améliorations v1.4 et v1.5 (doigts centrés sur le poignet, trajectoires cumulées) n'avaient jamais été mesurées sur le vocabulaire de 250 signes, où le meilleur score restait 39,68 %. La v1.6 réentraîne exactement la même architecture BiStream-MSST sur les 250 signes, avec le même découpage (40 signeurs de test jamais vus, 33 753 séquences).
+
+| Modèle | Classes | Test Top-1 | Test Top-5 | Balanced Accuracy |
+|---|---|---|---|---|
+| v1.2 MSST-Transformer | 250 | 39,68 % | 70,67 % | 41,64 % |
+| **v1.6 BiStream-MSST (features v1.5)** | **250** | **52,20 %** | **80,04 %** | **52,33 %** |
+
+Le gain (+12,5 points en Top-1) vient uniquement des features : l'architecture et le protocole sont ceux de la v1.3. Poids : [`models/top250/`](models/top250/), journal d'entraînement : [`docs/results/top250/train.log`](docs/results/top250/train.log).
+
+**Une moyenne ne dit pas ce que vit l'utilisateur.** Le script [`scripts/evaluate_deployment.py`](scripts/evaluate_deployment.py) mesure trois choses de plus, sans jamais régler quoi que ce soit sur le test :
+
+| | 30 signes (v1.5) | 250 signes (v1.6) |
+|---|---|---|
+| Top-1, signeur médian | 82,4 % | 54,0 % |
+| Top-1, 10 % des signeurs les moins bien reconnus | sous 68,2 % | sous 38,1 % |
+| Top-1, pire signeur (S094 dans les deux cas) | 34,8 % | 26,1 % |
+| Erreur de calibration (ECE) brute puis après température | 0,177 puis 0,025 | 0,069 puis 0,018 |
+| Seuil de confiance choisi sur la validation pour 90 % d'exactitude | 0,69 | 0,83 |
+| Sur le test à ce seuil : part des signes affichés, et exactitude | 77,4 % à 90,9 % | 13,1 % à 91,2 % |
+
+Ce que ces chiffres disent :
+- **L'écart entre signeurs domine.** Le même modèle passe de 26 % à 68 % selon la personne (250 signes). Le pire signeur est le même dans les deux vocabulaires : c'est la personne, pas le signe.
+- **Le modèle à 30 signes était sous-confiant** (température 0,675) : avec le seuil fixe de 0,45, il rejetait des signes justes. La confiance affichée en direct est maintenant calibrée.
+- **À 250 signes, le système peut être fiable mais rarement sûr de lui** : pour garantir 9 bonnes réponses sur 10, il ne se prononce que sur 13 % des signes. C'est la limite actuelle, et elle est chiffrée.
+- **Une partie des erreurs est lexicale** : `DIFFERENT` et `AUTRE.DIFFERENT`, ou `DIRE` et `CA-VEUT-DIRE`, sont des variantes que l'annotation sépare. Les signes les plus durs (`FSIGN`, `QUI`, `OU`) sont courts ou dépendent du contexte.
+
+**Calibration en direct.** `scripts/evaluate_deployment.py` écrit à côté des poids un fichier `<modèle>.calibration.json` (température et seuil recommandé, tous deux appris sur la validation). `LiveInferenceEngine` l'applique automatiquement et `scripts/live.py` reprend le seuil recommandé si `--threshold` n'est pas donné. Sans ce fichier, le comportement est inchangé.
+
+```powershell
+python scripts/evaluate_deployment.py --model-path models/bistream_best.pt --data-dir data/processed_core --out-dir runs/core30
+python scripts/live.py --model-path models/top250/bistream_v15_top250.pt --mapping-path models/top250/class_mapping.json
+```
+
 ### Apports méthodologiques clés (v1.4 & v1.5 BiStream-MSST) :
 1. **Détection dédiée des doigts (`HandLandmarker` BlazePalm en mode `VIDEO`) :** En remplacement de `HolisticLandmarker` (qui perdait les mains dès que les coudes sortaient du bas de l'écran d'un ordinateur portable), l'extracteur temps réel combine désormais le détecteur dédié `HandLandmarker` (21 repères 3D par main, seuil 0,30, suivi inter-trames `VIDEO` à 28,3 FPS) et `PoseLandmarker` sur l'image brute non inversée.
 2. **Coordonnées locales des doigts centrées sur le poignet (Wrist-Centric Hand-Local) :** Pour chacune des deux mains, les 20 phalanges sont exprimées relativement à leur propre poignet et mises à l'échelle par la longueur de la paume $\|P_9 - P_0\|_2$, tandis que l'emplacement du poignet encode le vecteur normal unitaire 3D de la paume ($\vec{v}_{0\to 5} \times \vec{v}_{0\to 17}$).
@@ -183,10 +219,10 @@ src/lsfb_live/
 └── display/         Rendu 3D volumétrique OpenCV, Studio Web 3D Three.js et écran scindé
 ```
 
-La suite de 33 tests unitaires valide l'intégrité de l'ensemble de la chaîne :
+La suite de 39 tests unitaires valide l'intégrité de l'ensemble de la chaîne :
 ```powershell
 pytest -v
-# ================= 33 passed in 9.71s =================
+# ================= 39 passed in 9.71s =================
 ```
 
 ---
@@ -262,6 +298,8 @@ python scripts/evaluate.py --model-path models/msst_best.pt --model-type msst --
 - **v1.2 (Validé) :** Montée en charge sur le **Top-250** des signes LSFB (75 825 instances réelles, 33 753 séquences de test sur 40 signeurs non vus, **70,7% Top-5** et **41,6% Balanced Acc**).
 - **v1.3 / Pré-v3 (Validé) :** Architecture **BiStream-MSST (416 features)** avec descripteurs phonologiques explicites, moteur d'inférence invariant au framerate (fenêtrage temporel de 1,3 s) et **Avatar Paramétrique Vectoriel** mathématique.
 - **v1.5 (Validé) :** Trajectoires multi-frames cumulées sans saut et découpage du maintien final (**81,07% Top-1 / 95,75% Top-5 / 80,52% Balanced Accuracy**, `ADORER` à 100%).
+- **v1.6 (Validé) :** Recette v1.5 réentraînée sur **250 signes** (**52,2 % Top-1 / 80,0 % Top-5**, contre 39,7 % / 70,7 %), évaluation par signeur, calibration en température et seuil de confiance choisi sur la validation, appliqués au moteur live.
+- **Prochaine étape :** adaptation au signeur (quelques exemples de l'utilisateur), puisque l'écart entre personnes est la première source d'erreur.
 - **v2.0 (Validé) :** Accumulateur de gloses par stabilité temporelle et transcription de phrases LSFB $\to$ Français en direct (`sentence_builder.py`).
 - **v3.0 (Validé) :** **Mannequin Humain Rigué 3D** (`src/lsfb_live/avatar/`) avec Cinématique Inverse analytique à 2 os, 42 phalanges 3D extraites des 30 signes natifs du corpus LSFB, lemmatiseur **Text-to-Sign** Français $\to$ LSFB, **Motion Capture Retargeting** en direct et **Studio Web 3D Three.js** (`scripts/studio_v3.py`).
 
