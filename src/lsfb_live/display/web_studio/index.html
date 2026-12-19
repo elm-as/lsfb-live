@@ -1,371 +1,436 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <title>LSFB Studio V3 — Modèle Humain Rigué 3D (67 Os Mixamo)</title>
-  <style>
-    :root {
-      --bg-void: #0a0c10;
-      --bg-panel: #11151c;
-      --border: #222936;
-      --text-main: #e2e8f0;
-      --text-muted: #8b9bb4;
-      --accent-amber: #f59e0b;
-      --accent-emerald: #10b981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg-void);
-      color: var(--text-main);
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-      height: 100vh;
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      overflow: hidden;
-    }
-    .sidebar {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      padding: 16px;
-      gap: 14px;
-    }
-    .brand { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .brand-tag {
-      font-family: Consolas, monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--accent-amber);
-      text-transform: uppercase;
-    }
-    .brand h1 { font-size: 18px; font-weight: 700; margin-top: 4px; }
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: var(--bg-void);
-      padding: 4px;
-      border: 1px solid var(--border);
-    }
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 8px 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-    .tab-btn.active {
-      background: #1b2230;
-      color: var(--text-main);
-      border-bottom: 2px solid var(--accent-amber);
-    }
-    .section-box {
-      border: 1px solid var(--border);
-      background: #0d1017;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .section-label {
-      font-family: Consolas, monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    textarea {
-      width: 100%;
-      height: 60px;
-      background: #07090d;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 8px;
-      font-size: 13px;
-      resize: none;
-      outline: none;
-    }
-    textarea:focus { border-color: var(--accent-amber); }
-    .btn-primary {
-      background: var(--accent-amber);
-      color: #090b0e;
-      border: none;
-      padding: 9px 12px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .gloss-strip {
-      font-family: Consolas, monospace;
-      font-size: 12px;
-      color: var(--accent-emerald);
-      min-height: 20px;
-      word-break: break-word;
-    }
-    .sign-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
-      overflow-y: auto;
-      flex: 1;
-      padding-right: 4px;
-    }
-    .sign-btn {
-      background: #131822;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 7px 8px;
-      text-align: left;
-      font-family: Consolas, monospace;
-      font-size: 11px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-    }
-    .sign-btn:hover, .sign-btn.active {
-      border-color: var(--accent-emerald);
-      background: #142423;
-    }
-    .viewport { position: relative; width: 100%; height: 100vh; }
-    .hud-top {
-      position: absolute;
-      top: 16px; left: 16px; right: 16px;
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-    .hud-card {
-      background: rgba(13, 16, 23, 0.88);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      font-family: Consolas, monospace;
-      pointer-events: auto;
-    }
-    .hud-sign { font-size: 24px; font-weight: 700; color: var(--accent-emerald); }
-    .hud-meta { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-top: 3px; }
-    .controls-bar {
-      position: absolute;
-      bottom: 16px; left: 16px; right: 16px;
-      background: rgba(13, 16, 23, 0.92);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: Consolas, monospace;
-      font-size: 12px;
-    }
-    .cam-btn {
-      background: #171d28;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 5px 10px;
-      font-family: Consolas, monospace;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .cam-btn:hover { border-color: var(--accent-amber); }
-    input[type="range"] { flex: 1; accent-color: var(--accent-amber); }
-  </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LSFB Studio</title>
+<style>
+  :root {
+    --paper: #F3EFE7; --panel: #FBF8F2; --ink: #1C1B19; --sub: #5E5A52; --faint: #8F887B;
+    --rule: #DDD5C7; --accent: #B4441F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { height: 100vh; display: grid; grid-template-columns: 340px 1fr; overflow: hidden;
+         background: var(--paper); color: var(--ink); font: 14px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  aside { background: var(--panel); border-right: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+  .brand { padding: 26px 26px 18px; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .brand h1 { font: 400 28px/1.1 Georgia, "Times New Roman", serif; margin-top: 6px; letter-spacing: -.01em; }
+  .brand p { color: var(--sub); font-size: 13px; margin-top: 6px; }
+
+  .tabs { display: flex; gap: 22px; padding: 0 26px; border-bottom: 1px solid var(--rule); }
+  .tab { background: none; border: 0; padding: 14px 0 12px; color: var(--faint); font-weight: 600; font-size: 13px;
+         border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.on { color: var(--ink); border-color: var(--ink); }
+
+  .pane { display: none; flex-direction: column; gap: 14px; padding: 22px 26px; min-height: 0; flex: 1; }
+  .pane.on { display: flex; }
+  label.l { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  textarea { width: 100%; height: 92px; resize: none; padding: 12px; border: 1px solid var(--rule); background: #fff;
+             font: 17px/1.4 Georgia, serif; color: var(--ink); outline: none; border-radius: 2px; }
+  textarea:focus { border-color: var(--ink); }
+  .primary { background: var(--ink); color: var(--panel); border: 0; padding: 11px 14px; font-weight: 600; border-radius: 2px; }
+  .primary:hover { background: #000; }
+  .hint { color: var(--faint); font-size: 12px; }
+  .unknown { color: var(--accent); font-size: 12px; }
+
+  .search { width: 100%; padding: 9px 11px; border: 1px solid var(--rule); background: #fff; outline: none; border-radius: 2px; }
+  .search:focus { border-color: var(--ink); }
+  .list { overflow-y: auto; flex: 1; margin: 0 -26px; padding: 0 26px; }
+  .item { display: flex; justify-content: space-between; align-items: baseline; width: 100%; background: none; border: 0;
+          border-bottom: 1px solid var(--rule); padding: 10px 0; text-align: left; }
+  .item span:first-child { font: 16px Georgia, serif; }
+  .item span:last-child { font-size: 11px; color: var(--faint); }
+  .item:hover span:first-child, .item.on span:first-child { color: var(--accent); }
+
+  .mocap-state { padding: 14px; border: 1px solid var(--rule); background: #fff; color: var(--sub); font-size: 13px; }
+
+  main { position: relative; min-width: 0; }
+  #stage { position: absolute; inset: 0; }
+  .caption { position: absolute; left: 36px; top: 30px; pointer-events: none; }
+  .caption .eyebrow { color: var(--faint); }
+  #sign { font: 400 64px/1 Georgia, serif; letter-spacing: -.02em; margin-top: 8px; }
+  #conf { margin-top: 8px; color: var(--sub); font-size: 13px; min-height: 18px; }
+
+  .sequence { position: absolute; left: 36px; right: 36px; bottom: 82px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { padding: 6px 11px; border: 1px solid var(--rule); background: rgba(251,248,242,.85); font-size: 12.5px;
+          letter-spacing: .04em; color: var(--sub); border-radius: 2px; position: relative; overflow: hidden; }
+  .chip.on { color: var(--ink); border-color: var(--ink); }
+  .chip .fill { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); }
+
+  .bar { position: absolute; left: 36px; right: 36px; bottom: 26px; display: flex; align-items: center; gap: 18px;
+         font-size: 12.5px; color: var(--sub); }
+  .group { display: flex; border: 1px solid var(--rule); border-radius: 2px; background: rgba(251,248,242,.85); }
+  .group button { background: none; border: 0; padding: 6px 11px; color: var(--sub); }
+  .group button + button { border-left: 1px solid var(--rule); }
+  .group button.on { color: var(--ink); background: #fff; font-weight: 600; }
+  #timeline { flex: 1; accent-color: var(--ink); }
+  .play { width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 50%; background: var(--panel); }
+  .legend { position: absolute; right: 36px; top: 34px; font-size: 12px; color: var(--sub); text-align: right; line-height: 1.7; }
+  .legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 6px; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                 "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-tag">ElmasCore · SkinnedMixamo 67-Bones</div>
-      <h1>Modèle Humain Rigué V3</h1>
+<aside>
+  <div class="brand">
+    <div class="eyebrow">LSFB · Langue des signes de Belgique francophone</div>
+    <h1>Studio des signes</h1>
+    <p>Gestes reconstitués à partir des signeurs natifs du corpus de l'Université de Namur.</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-mode="tts">Phrase</button>
+    <button class="tab" data-mode="catalog">Lexique</button>
+    <button class="tab" data-mode="mocap">Webcam</button>
+  </nav>
+
+  <section class="pane on" id="pane-tts">
+    <label class="l" for="fr-input">Phrase en français</label>
+    <textarea id="fr-input">Mon papa aime toujours la famille et explique l'histoire à l'école</textarea>
+    <button class="primary" id="translate">Signer la phrase</button>
+    <p class="hint">Les mots sont ramenés à leur glose LSFB. Seuls les signes du lexique sont animés.</p>
+    <p class="unknown" id="unknown"></p>
+  </section>
+
+  <section class="pane" id="pane-catalog">
+    <input class="search" id="search" placeholder="Chercher un signe" />
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="pane" id="pane-mocap">
+    <div class="mocap-state">Le personnage reproduit vos gestes filmés par la webcam, et le modèle affiche le signe reconnu.
+      Lancez le serveur avec <code>--enable-webcam</code>.</div>
+  </section>
+</aside>
+
+<main>
+  <div id="stage"></div>
+  <div class="caption">
+    <div class="eyebrow" id="caption-mode">Phrase</div>
+    <div id="sign">…</div>
+    <div id="conf"></div>
+  </div>
+  <div class="legend">
+    <div><i style="background:#B4441F"></i>trajectoire main droite</div>
+    <div><i style="background:#7C7366"></i>trajectoire main gauche</div>
+  </div>
+  <div class="sequence" id="sequence"></div>
+  <div class="bar">
+    <button class="play" id="play" title="Lecture / pause">❚❚</button>
+    <div class="group" id="speeds">
+      <button data-speed="0.35">0,35×</button><button data-speed="0.65" class="on">0,65×</button><button data-speed="1">1×</button>
     </div>
-
-    <div class="mode-tabs">
-      <button class="tab-btn active" id="tab-tts" onclick="setMode('tts')">Text-to-Sign</button>
-      <button class="tab-btn" id="tab-cat" onclick="setMode('catalog')">Corpus 3D (30)</button>
-      <button class="tab-btn" id="tab-mocap" onclick="setMode('mocap')">MoCap Live</button>
+    <input type="range" id="timeline" min="0" max="1000" value="0" />
+    <div class="group" id="views">
+      <button data-view="face" class="on">Face</button><button data-view="side">Profil</button><button data-view="hands">Mains</button>
     </div>
+  </div>
+</main>
 
-    <div class="section-box">
-      <div class="section-label">Traduction Français → Séquence 3D LSFB</div>
-      <textarea id="fr-input">Mon papa aime toujours la famille et explique l'histoire à l'école</textarea>
-      <button class="btn-primary" onclick="translateAndPlay()">Traduire & Animer l'Humain 3D</button>
-      <div class="gloss-strip" id="gloss-output">GLOSES : PAPA → AIMER → TOUJOURS → FAMILLE → EXPLIQUER → HISTOIRE → ECOLE</div>
-    </div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-    <div class="section-label">Répertoire 30 Signes (Quaternions + 30 Os Phalangiens)</div>
-    <div class="sign-grid" id="sign-grid"></div>
-  </aside>
+// ---------------------------------------------------------------- scène
+const stage = document.getElementById("stage");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xF3EFE7);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
-  <main class="viewport" id="viewport">
-    <div class="hud-top">
-      <div class="hud-card">
-        <div class="hud-sign" id="hud-sign">CHARGEMENT GLB...</div>
-        <div class="hud-meta" id="hud-sub">INITIALISATION DU MAILLAGE HUMAIN 67 OS...</div>
-      </div>
-      <div class="hud-card">
-        <div class="hud-meta" id="hud-telemetry">RIG: SKINNED MESH 67 BONES | QUATERNION SOLVER</div>
-      </div>
-    </div>
+const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 1.2;
+controls.maxDistance = 7;
 
-    <div class="controls-bar">
-      <span>VITESSE :</span>
-      <button class="cam-btn" onclick="setSpeed(0.35)">0.35x</button>
-      <button class="cam-btn" onclick="setSpeed(0.65)">0.65x</button>
-      <button class="cam-btn" onclick="setSpeed(1.0)">1.0x</button>
-      <input type="range" id="timeline" min="0" max="1000" value="0" />
-      <button class="cam-btn" onclick="setCameraView(0, 1.44, 1.45)">Face</button>
-      <button class="cam-btn" onclick="setCameraView(0.85, 1.44, 1.25)">Profil 35°</button>
-      <button class="cam-btn" onclick="setCameraView(0, 1.38, 0.92)">Mains</button>
-    </div>
-  </main>
+const key = new THREE.DirectionalLight(0xfff4e6, 1.6);
+key.position.set(0.9, 2.6, 4.5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.radius = 6;
+Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 });
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cfc0, 0.55));
 
-  <script type="module">
-    import * as THREE from "three";
-    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-    import { MixamoHumanRigDriver } from "/human_rig_driver.js";
 
-    const container = document.getElementById("viewport");
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0e14);
+// ---------------------------------------------------------------- personnage
+const clay = new THREE.MeshStandardMaterial({ color: 0xDCD3C6, roughness: 0.78, metalness: 0 });
+const skin = new THREE.MeshStandardMaterial({ color: 0xE4CDB8, roughness: 0.62, metalness: 0 });
+const tip = new THREE.MeshStandardMaterial({ color: 0xEBD9C8, roughness: 0.5 });
 
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(3.2, 48),
-      new THREE.MeshStandardMaterial({ color: 0x111620, roughness: 0.85 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
+const UP = new THREE.Vector3(0, 1, 0);
+const toV = (a) => new THREE.Vector3(a[0], -a[1], -a[2]);   // repère MediaPipe vers Three.js
 
-    const grid = new THREE.GridHelper(5, 20, 0x242d3d, 0x161b26);
-    grid.position.y = 0.002;
-    scene.add(grid);
+/** Segment conique entre deux points, fermé par une sphère à chaque bout pour des articulations lisses. */
+class Limb {
+  constructor(r0, r1, mat) {
+    this.body = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, 1, 28, 1, true), mat);
+    this.cap0 = new THREE.Mesh(new THREE.SphereGeometry(r0, 28, 16), mat);
+    this.cap1 = new THREE.Mesh(new THREE.SphereGeometry(r1, 28, 16), mat);
+    for (const m of [this.body, this.cap0, this.cap1]) { m.castShadow = true; scene.add(m); }
+  }
+  set(a, b) {
+    const d = new THREE.Vector3().subVectors(b, a);
+    const len = Math.max(d.length(), 1e-4);
+    this.body.position.copy(a).addScaledVector(d, 0.5);
+    this.body.quaternion.setFromUnitVectors(UP, d.normalize());
+    this.body.scale.set(1, len, 1);
+    this.cap0.position.copy(a);
+    this.cap1.position.copy(b);
+  }
+}
 
-    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.05, 40);
-    camera.position.set(0, 1.44, 1.45);
+// Buste : profil de révolution aplati (épaules larges, taille plus fine).
+const torso = new THREE.Mesh(new THREE.LatheGeometry(
+  [[0.0, 0.0], [0.26, 0.01], [0.33, 0.06], [0.35, 0.22], [0.32, 0.45], [0.36, 0.70], [0.43, 0.84], [0.40, 0.91], [0.22, 0.97], [0.10, 1.0], [0.0, 1.0]]
+    .map(([r, y]) => new THREE.Vector2(r, y)), 48), clay);
+torso.castShadow = true; scene.add(torso);
+const head = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), clay);
+head.castShadow = true; scene.add(head);
+const nose = new THREE.Mesh(new THREE.SphereGeometry(0.026, 16, 12), clay); scene.add(nose);
+const neck = new Limb(0.085, 0.075, clay);
+const arms = { left: [new Limb(0.058, 0.044, clay), new Limb(0.044, 0.032, clay)],
+               right: [new Limb(0.058, 0.044, clay), new Limb(0.044, 0.032, clay)] };
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.shadowMap.enabled = true;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    container.appendChild(renderer.domElement);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 1.32, 0);
-    controls.enableDamping = true;
-
-    scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.9));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
-    keyLight.position.set(1.6, 2.8, 2.4);
-    keyLight.castShadow = true;
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
-    rimLight.position.set(-2.0, 2.0, -1.6);
-    scene.add(rimLight);
-
-    let rigDriver = null;
-    new GLTFLoader().load("/models/human_rig.glb", (gltf) => {
-      const model = gltf.scene;
-      scene.add(model);
-      rigDriver = new MixamoHumanRigDriver(model);
-      document.getElementById("hud-sign").textContent = "PAPA";
-      document.getElementById("hud-sub").textContent = "MAILLAGE HUMAIN 67 OS ACTIF · TEXT-TO-SIGN";
-    });
-
-    let currentMode = "tts";
-    let speed = 0.65;
-    let progress = 0.0;
-    let activeGlosses = ["PAPA", "AIMER", "TOUJOURS", "FAMILLE", "EXPLIQUER", "HISTOIRE", "ECOLE"];
-    let activeSign = "AIMER";
-
-    window.setSpeed = (s) => { speed = s; };
-    window.setCameraView = (x, y, z) => { camera.position.set(x, y, z); controls.update(); };
-    window.setMode = (m) => {
-      currentMode = m;
-      ["tts", "cat", "mocap"].forEach(id => document.getElementById("tab-" + id).classList.remove("active"));
-      document.getElementById("tab-" + (m === "catalog" ? "cat" : m)).classList.add("active");
-    };
-    window.selectSign = (sign) => {
-      activeSign = sign;
-      setMode("catalog");
-      progress = 0.0;
-      document.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b.dataset.sign === sign));
-    };
-    window.translateAndPlay = async () => {
-      const text = document.getElementById("fr-input").value;
-      const res = await fetch(`/api/translate?text=${encodeURIComponent(text)}`);
-      const data = await res.json();
-      activeGlosses = data.glosses.length ? data.glosses : ["AIMER"];
-      document.getElementById("gloss-output").textContent = "GLOSES : " + activeGlosses.join(" → ");
-      setMode("tts");
-      progress = 0.0;
-    };
-
-    fetch("/api/signs").then(r => r.json()).then(data => {
-      const gridEl = document.getElementById("sign-grid");
-      data.signs.forEach(s => {
-        const btn = document.createElement("button");
-        btn.className = "sign-btn";
-        btn.dataset.sign = s;
-        btn.innerHTML = `<span>${s}</span><span>3D</span>`;
-        btn.onclick = () => window.selectSign(s);
-        gridEl.appendChild(btn);
-      });
-    });
-
-    async function pollFrame() {
-      if (rigDriver) {
-        try {
-          if (currentMode === "mocap") {
-            const r = await fetch("/api/mocap");
-            const data = await r.json();
-            document.getElementById("hud-sign").textContent = data.sign;
-            document.getElementById("hud-sub").textContent = `MOCAP LIVE WEBCAM (${(data.confidence*100).toFixed(1)}%)`;
-            rigDriver.applyRigState(data.rig);
-          } else {
-            const glossParam = currentMode === "tts" ? activeGlosses.join(",") : activeSign;
-            const r = await fetch(`/api/pose?glosses=${encodeURIComponent(glossParam)}&progress=${progress.toFixed(4)}`);
-            const data = await r.json();
-            document.getElementById("hud-sign").textContent = data.sign;
-            document.getElementById("hud-sub").textContent =
-              currentMode === "tts" ? `PHRASE : ${activeGlosses.join(" → ")}` : `SIGNE CORPUS 3D : ${data.sign}`;
-            document.getElementById("hud-telemetry").textContent =
-              `RIG 67 OS | MAINS ACTIVES: G=${data.rig.left_hand_active ? "ON" : "REPOS"} D=${data.rig.right_hand_active ? "ON" : "REPOS"}`;
-            rigDriver.applyRigState(data.rig);
-            const step = (0.014 * speed) / Math.max(1, currentMode === "tts" ? activeGlosses.length : 1);
-            progress = (progress + step) % 1.0;
-            document.getElementById("timeline").value = Math.round(progress * 1000);
-          }
-        } catch (e) {}
-      }
-      setTimeout(pollFrame, 33);
+// Main : paume épaisse + 15 phalanges coniques, la dernière de chaque doigt un peu plus claire.
+const CHAINS = [[0, 1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
+const FINGER_R = [0.030, 0.026, 0.027, 0.025, 0.022];
+function makeHand() {
+  const bones = [];
+  CHAINS.forEach((chain, f) => {
+    for (let i = 0; i < chain.length - 1; i++) {
+      const r0 = FINGER_R[f] * (1 - 0.14 * i), r1 = FINGER_R[f] * (1 - 0.14 * (i + 1));
+      bones.push({ a: chain[i], b: chain[i + 1], limb: new Limb(r0, r1, i === chain.length - 2 ? tip : skin) });
     }
-    pollFrame();
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3 * 12), 3));
+  geo.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 6, 8, 7, 6, 9, 8, 6, 10, 9, 6, 11, 10,
+                0, 6, 7, 0, 7, 1, 5, 11, 6, 5, 6, 0, 1, 7, 8, 1, 8, 2, 2, 8, 9, 2, 9, 3, 3, 9, 10, 3, 10, 4, 4, 10, 11, 4, 11, 5]);
+  const palm = new THREE.Mesh(geo, skin);
+  palm.castShadow = true; scene.add(palm);
+  return { bones, palm };
+}
+const hands = { left: makeHand(), right: makeHand() };
 
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
+function updatePalm(hand, P) {
+  const ring = [0, 1, 5, 9, 13, 17].map((i) => P[i]);
+  const c = ring.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / ring.length);
+  const n = new THREE.Vector3().crossVectors(new THREE.Vector3().subVectors(P[5], P[0]),
+                                             new THREE.Vector3().subVectors(P[17], P[0])).normalize().multiplyScalar(0.022);
+  const pos = hand.palm.geometry.attributes.position;
+  ring.forEach((v, i) => {
+    const s = v.clone().lerp(c, 0.08);
+    pos.setXYZ(i, s.x + n.x, s.y + n.y, s.z + n.z);
+    pos.setXYZ(i + 6, s.x - n.x, s.y - n.y, s.z - n.z);
+  });
+  pos.needsUpdate = true;
+  hand.palm.geometry.computeVertexNormals();
+  hand.palm.geometry.computeBoundingSphere();
+}
+
+// Trajectoires : 40 dernières positions du centre de la main, en fondu vers le fond.
+function makeTrail(color) {
+  const n = 40, geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true }));
+  scene.add(line);
+  return { n, line, pts: [], base: new THREE.Color(color), bg: new THREE.Color(0xF3EFE7) };
+}
+const trails = { left: makeTrail(0x7C7366), right: makeTrail(0xB4441F) };
+function pushTrail(t, p, active) {
+  if (!active) t.pts.length = 0;
+  else { t.pts.push(p.clone()); if (t.pts.length > t.n) t.pts.shift(); }
+  const pos = t.line.geometry.attributes.position, col = t.line.geometry.attributes.color;
+  t.pts.forEach((v, i) => {
+    pos.setXYZ(i, v.x, v.y, v.z);
+    const c = t.bg.clone().lerp(t.base, (i + 1) / t.pts.length);
+    col.setXYZ(i, c.r, c.g, c.b);
+  });
+  pos.needsUpdate = col.needsUpdate = true;
+  t.line.geometry.setDrawRange(0, t.pts.length);
+}
+
+// Lissage : la pose affichée rejoint la pose reçue sans saut entre deux requêtes.
+let shown = null;
+function blend(target, k) {
+  if (!shown) { shown = JSON.parse(JSON.stringify(target)); return; }
+  const mix = (a, b) => a.map((v, i) => Array.isArray(v) ? mix(v, b[i]) : v + (b[i] - v) * k);
+  for (const name of Object.keys(target)) shown[name] = Array.isArray(target[name]) ? mix(shown[name], target[name]) : target[name];
+}
+
+function applyPose(r) {
+  handFocus.length = 0;
+  const ls = toV(r.left_shoulder), rs = toV(r.right_shoulder), pv = toV(r.pelvis);
+  const width = ls.distanceTo(rs);
+  const top = ls.clone().add(rs).multiplyScalar(0.5);
+  torso.position.set(top.x, pv.y, top.z - 0.02);
+  torso.scale.set(width * 1.0, top.y - pv.y + 0.13, width * 0.5);
+  torso.rotation.y = Math.atan2(-(rs.z - ls.z), rs.x - ls.x);
+
+  const hc = toV(r.head_center), nt = toV(r.nose_tip);
+  head.position.copy(hc);
+  head.scale.set(width * 0.19, width * 0.245, width * 0.21);
+  head.lookAt(nt.clone().add(nt.clone().sub(hc)));
+  nose.position.copy(hc).lerp(nt, 0.95);
+  neck.set(top.clone().add(new THREE.Vector3(0, 0.05, 0)), hc.clone().lerp(top, 0.3));
+
+  for (const side of ["left", "right"]) {
+    const s = toV(r[side + "_shoulder"]), e = toV(r[side + "_elbow"]), w = toV(r[side + "_wrist"]);
+    arms[side][0].set(s, e);
+    arms[side][1].set(e, w);
+    const P = r[side + "_hand"].map(toV);
+    hands[side].bones.forEach(({ a, b, limb }) => limb.set(P[a], P[b]));
+    updatePalm(hands[side], P);
+    pushTrail(trails[side], P[9], r[side + "_hand_active"]);
+    if (r[side + "_hand_active"]) handFocus.push(P[9]);
+  }
+}
+const handFocus = [];
+
+// ---------------------------------------------------------------- caméra
+const VIEWS = { face: [-0.3, -0.1, 6.2], side: [3.4, 0.0, 4.6], hands: [-0.1, -0.25, 2.8] };
+const BODY_TARGET = new THREE.Vector3(-0.3, -0.25, 0);
+let view = "face";
+const startView = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "face";   // ex. #hands
+let camGoal = new THREE.Vector3(...VIEWS[startView]), camTween = true;
+view = startView;
+document.querySelectorAll("#views button").forEach((b) => b.classList.toggle("on", b.dataset.view === startView));
+camera.position.copy(camGoal);
+controls.target.copy(BODY_TARGET);
+controls.addEventListener("start", () => { camTween = false; });
+document.getElementById("views").onclick = (e) => {
+  const v = e.target.dataset.view; if (!v) return;
+  camGoal = new THREE.Vector3(...VIEWS[v]); camTween = true; view = v;
+  document.querySelectorAll("#views button").forEach((b) => b.classList.toggle("on", b === e.target));
+};
+
+// ---------------------------------------------------------------- état et interface
+let mode = "tts", speed = 0.65, progress = 0, playing = true;
+let glosses = ["PAPA", "AIMER", "TOUJOURS", "FAMILLE", "EXPLIQUER", "HISTOIRE", "ECOLE"];
+let sign = "AIMER", allSigns = [];
+const $ = (id) => document.getElementById(id);
+
+function renderSequence() {
+  const list = mode === "tts" ? glosses : mode === "catalog" ? [sign] : [];
+  $("sequence").innerHTML = list.map((g) => `<span class="chip">${g}<span class="fill"></span></span>`).join("");
+}
+function updateSequence() {
+  const chips = [...document.querySelectorAll(".chip")];
+  if (!chips.length) return;
+  const pos = progress * chips.length, cur = Math.min(chips.length - 1, Math.floor(pos));
+  chips.forEach((c, i) => {
+    c.classList.toggle("on", i === cur);
+    c.querySelector(".fill").style.width = i < cur ? "100%" : i === cur ? `${(pos - cur) * 100}%` : "0";
+  });
+}
+
+function setMode(m) {
+  mode = m; progress = 0; shown = null;
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.mode === m));
+  document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === "pane-" + m));
+  $("caption-mode").textContent = { tts: "Phrase", catalog: "Lexique", mocap: "Webcam" }[m];
+  $("conf").textContent = "";
+  renderSequence();
+}
+document.querySelector(".tabs").onclick = (e) => e.target.dataset.mode && setMode(e.target.dataset.mode);
+
+$("translate").onclick = async () => {
+  const data = await (await fetch(`/api/translate?text=${encodeURIComponent($("fr-input").value)}`)).json();
+  glosses = data.glosses.length ? data.glosses : ["AIMER"];
+  $("unknown").textContent = data.glosses.length ? "" : "Aucun mot de cette phrase n'est dans le lexique : démonstration avec AIMER.";
+  setMode("tts");
+};
+
+function renderList() {
+  const q = $("search").value.trim().toUpperCase();
+  $("list").innerHTML = allSigns.filter((s) => s.includes(q)).map((s) =>
+    `<button class="item${s === sign ? " on" : ""}" data-sign="${s}"><span>${s}</span><span>signeur natif</span></button>`).join("");
+}
+$("search").oninput = renderList;
+$("list").onclick = (e) => {
+  const b = e.target.closest(".item"); if (!b) return;
+  sign = b.dataset.sign; setMode("catalog"); renderList();
+};
+fetch("/api/signs").then((r) => r.json()).then((d) => { allSigns = d.signs; renderList(); });
+
+$("speeds").onclick = (e) => {
+  if (!e.target.dataset.speed) return;
+  speed = +e.target.dataset.speed;
+  document.querySelectorAll("#speeds button").forEach((b) => b.classList.toggle("on", b === e.target));
+};
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "❚❚" : "▶"; };
+$("timeline").oninput = (e) => { progress = e.target.value / 1000; playing = false; $("play").textContent = "▶"; };
+
+// ---------------------------------------------------------------- boucles
+let latest = null, busy = false;
+async function poll() {
+  if (busy) return;
+  busy = true;
+  try {
+    if (mode === "mocap") {
+      const d = await (await fetch("/api/mocap")).json();
+      latest = d.rig;
+      $("sign").textContent = d.sign;
+      $("conf").textContent = d.confidence ? `confiance ${(d.confidence * 100).toFixed(0)} %` : "";
+    } else {
+      const g = mode === "tts" ? glosses.join(",") : sign;
+      const d = await (await fetch(`/api/pose?glosses=${encodeURIComponent(g)}&progress=${progress.toFixed(4)}`)).json();
+      latest = d.rig;
+      $("sign").textContent = d.sign;
     }
-    animate();
+  } catch (e) { /* serveur momentanément indisponible */ }
+  busy = false;
+}
+setInterval(poll, 33);
+setInterval(() => {
+  if (playing && mode !== "mocap") {
+    const n = mode === "tts" ? glosses.length : 1;
+    progress = (progress + (0.014 * speed) / n) % 1;
+    $("timeline").value = Math.round(progress * 1000);
+  }
+  updateSequence();
+}, 33);
 
-    window.addEventListener("resize", () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-  </script>
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+resize();
+renderSequence();
+
+(function animate() {
+  requestAnimationFrame(animate);
+  if (latest) { blend(latest, 0.35); applyPose(shown); }
+  if (camTween) {
+    // Vue « Mains » : la caméra suit le centre des mains actives, à distance fixe.
+    let aim = BODY_TARGET, goal = camGoal;
+    if (view === "hands" && handFocus.length) {
+      aim = handFocus.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / handFocus.length);
+      goal = aim.clone().add(new THREE.Vector3(0.15, 0.12, 1.5));
+    }
+    controls.target.lerp(aim, 0.08);
+    camera.position.lerp(goal, 0.08);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
 </body>
 </html>

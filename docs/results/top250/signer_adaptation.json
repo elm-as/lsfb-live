@@ -1,0 +1,61 @@
+{
+  "model": "models\\top250\\bistream_v15_top250.pt",
+  "classes": 250,
+  "seeds": 5,
+  "by_shots": {
+    "1": {
+      "params_from_validation": {
+        "alpha": 6.0,
+        "lr": 0.3
+      },
+      "base": 0.5229592600336984,
+      "prototypes": 0.5918682052050991,
+      "head": 0.5585579392993909,
+      "prototypes_worst_signer_base": 0.2581132075471698,
+      "prototypes_worst_signer_after": 0.300377358490566,
+      "prototypes_signers_improved": 39,
+      "prototypes_signers_hurt": 1,
+      "head_worst_signer_base": 0.2581132075471698,
+      "head_worst_signer_after": 0.27773584905660376,
+      "head_signers_improved": 40,
+      "head_signers_hurt": 0,
+      "signers": 40
+    },
+    "2": {
+      "params_from_validation": {
+        "alpha": 6.0,
+        "lr": 0.3
+      },
+      "base": 0.5248656910714116,
+      "prototypes": 0.5925973139716801,
+      "head": 0.5634663823022764,
+      "prototypes_worst_signer_base": 0.25803108808290154,
+      "prototypes_worst_signer_after": 0.28911917098445594,
+      "prototypes_signers_improved": 40,
+      "prototypes_signers_hurt": 0,
+      "head_worst_signer_base": 0.25803108808290154,
+      "head_worst_signer_after": 0.2787564766839378,
+      "head_signers_improved": 40,
+      "head_signers_hurt": 0,
+      "signers": 40
+    },
+    "3": {
+      "params_from_validation": {
+        "alpha": 4.0,
+        "lr": 0.3
+      },
+      "base": 0.5238404113438692,
+      "prototypes": 0.583738153312353,
+      "head": 0.5639303087921911,
+      "prototypes_worst_signer_base": 0.2397727272727273,
+      "prototypes_worst_signer_after": 0.2852272727272728,
+      "prototypes_signers_improved": 40,
+      "prototypes_signers_hurt": 0,
+      "head_worst_signer_base": 0.2397727272727273,
+      "head_worst_signer_after": 0.26136363636363635,
+      "head_signers_improved": 40,
+      "head_signers_hurt": 0,
+      "signers": 40
+    }
+  }
+}

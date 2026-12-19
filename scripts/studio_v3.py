@@ -1,9 +1,12 @@
-"""Serveur local pour le Studio Web 3D (Three.js) du Mannequin Humain Rigué LSFB V3.
+"""Serveur local du Studio des signes LSFB (Three.js).
 
 Lance une interface WebGL 3D interactive sur http://127.0.0.1:8765 permettant :
 1. Text-to-Sign : Traduire n'importe quelle phrase française en séquence 3D LSFB.
-2. Corpus 3D    : Explorer sous 360° les 30 signes natifs rigués (IK + 42 phalanges).
-3. MoCap Live   : Piloter le mannequin 3D en temps réel par webcam (--enable-webcam).
+2. Lexique      : Explorer sous tous les angles les 30 signes reconstitués des signeurs natifs.
+3. Webcam       : Le personnage reproduit vos gestes et le modèle affiche le signe reconnu (--enable-webcam).
+
+Le personnage est construit dans le navigateur directement à partir des positions 3D
+(buste, bras, 21 points par main) renvoyées par /api/pose : aucun maillage externe.
 """
 
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -44,10 +47,9 @@ def serialize_rig_skeleton(rig: RigSkeleton3D) -> dict[str, object]:
 
 
 class StudioV3RequestHandler(BaseHTTPRequestHandler):
-    """Gestionnaire HTTP léger servant le Studio Three.js, le maillage GLB et l'API 3D."""
+    """Gestionnaire HTTP léger servant le Studio Three.js et l'API 3D."""
 
     web_dir = Path("src/lsfb_live/display/web_studio")
-    glb_path = Path("models/human_rig.glb")
     mocap_provider = None
 
     def log_message(self, format: str, *args: object) -> None:
@@ -70,14 +72,6 @@ class StudioV3RequestHandler(BaseHTTPRequestHandler):
 
         if parsed.path in ("/", "/index.html"):
             self._send_bytes((self.web_dir / "index.html").read_bytes(), "text/html; charset=utf-8")
-            return
-
-        if parsed.path == "/human_rig_driver.js":
-            self._send_bytes((self.web_dir / "human_rig_driver.js").read_bytes(), "application/javascript; charset=utf-8")
-            return
-
-        if parsed.path == "/models/human_rig.glb" and self.glb_path.is_file():
-            self._send_bytes(self.glb_path.read_bytes(), "model/gltf-binary")
             return
 
         if parsed.path == "/api/signs":
@@ -113,7 +107,7 @@ class StudioV3RequestHandler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Studio Web 3D Three.js pour le Mannequin Humain Rigué LSFB V3.")
+    parser = argparse.ArgumentParser(description="Studio des signes LSFB (Three.js).")
     parser.add_argument("--port", type=int, default=8765, help="Port HTTP local (défaut : 8765)")
     parser.add_argument("--enable-webcam", action="store_true", help="Active la capture webcam pour le mode MoCap Live")
     parser.add_argument("--no-browser", action="store_true", help="Ne pas ouvrir automatiquement le navigateur")
